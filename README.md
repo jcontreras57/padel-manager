@@ -5,7 +5,7 @@ Aplicación web para gestionar socios, pistas, entrenadores y reservas de un clu
 
 ## Estado
 
-Estoy cerrando la fase de diseño: arquitectura, modelo de datos y prototipos.
+Estoy trabajando en la fase de diseño: arquitectura, modelo de datos y prototipos.
 Todavía no hay código de la aplicación; la implementación empieza en la Iteración 3.
 
 ## Tecnologías previstas
