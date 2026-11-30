@@ -28,8 +28,8 @@ La arquitectura completa está en `docs/arquitectura.md`.
 ## Documentación
 
 - `docs/arquitectura.md` — arquitectura modular.
-- `docs/Planificacion_1.docx` — planificación de la Iteración 2.
-- `docs/Planificacion_1.pdf` — versión en PDF.
+
+Los documentos de planificación y los informes académicos se entregan en el campus; no se versionan aquí.
 
 ## Seguimiento
 
