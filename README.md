@@ -5,7 +5,8 @@ Aplicación web para gestionar socios, pistas, entrenadores y reservas de un clu
 
 ## Estado
 
-La arquitectura está cerrada (H1). Ahora estoy con el modelo de datos (H2) y los prototipos (H3).
+La arquitectura, el modelo de datos y los prototipos están cerrados (H1–H3).
+Ahora cierro la Iteración 2 y empiezo la Iteración 3.
 Todavía no hay código de la aplicación; la implementación empieza en la Iteración 3.
 
 ## Diseño
@@ -14,8 +15,9 @@ Todavía no hay código de la aplicación; la implementación empieza en la Iter
 - PostgreSQL para integridad y concurrencia.
 - Usuario personalizado con roles ADMIN, STAFF, MEMBER y COACH.
 - Reservas con restricción de exclusión para evitar solapamientos.
+- Prototipo navegable en HTML y CSS, sin backend.
 
-La arquitectura completa está en `docs/arquitectura.md`.
+La arquitectura está en `docs/arquitectura.md` y el modelo en `docs/modelo-datos.md`.
 
 ## Tecnologías previstas
 
@@ -28,6 +30,9 @@ La arquitectura completa está en `docs/arquitectura.md`.
 ## Documentación
 
 - `docs/arquitectura.md` — arquitectura modular.
+- `docs/modelo-datos.md` — modelo entidad-relación y relacional.
+- `docs/prototipos.md` — inventario de pantallas y navegación.
+- `prototypes/` — prototipo navegable en HTML y CSS.
 
 Los documentos de planificación y los informes académicos se entregan en el campus; no se versionan aquí.
 

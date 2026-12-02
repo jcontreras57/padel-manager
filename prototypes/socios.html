@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Socios · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="active" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Socios</h1><p>Alta, consulta y baja de socios</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="page-head">
+  <div><h2>Socios</h2><p>128 socios activos · 4 bajas este año</p></div>
+  <div class="actions"><a class="btn btn-primary" href="socio-form.html">Nuevo socio</a></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" onsubmit="return false;">
+      <div class="field wide"><label for="q">Buscar</label><input id="q" type="search" placeholder="Nombre, DNI o número de socio"></div>
+      <div class="field"><label for="state">Estado</label><select id="state"><option>Todos</option><option>Activo</option><option>Inactivo</option></select></div>
+      <button class="btn btn-secondary" type="button">Buscar</button>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Número</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Alta</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>SOC-001</td><td>Ana Torres</td><td>600 112 233</td><td>ana.torres@example.com</td><td>12/01/2025</td><td><span class="badge ok">Activo</span></td><td class="table-actions"><a href="socio-form.html">Editar</a><a href="#">Desactivar</a></td></tr>
+        <tr><td>SOC-002</td><td>Luis Martín</td><td>600 223 344</td><td>luis.martin@example.com</td><td>03/03/2025</td><td><span class="badge ok">Activo</span></td><td class="table-actions"><a href="socio-form.html">Editar</a><a href="#">Desactivar</a></td></tr>
+        <tr><td>SOC-003</td><td>Marta Ruiz</td><td>600 334 455</td><td>marta.ruiz@example.com</td><td>18/04/2025</td><td><span class="badge ok">Activo</span></td><td class="table-actions"><a href="socio-form.html">Editar</a><a href="#">Desactivar</a></td></tr>
+        <tr><td>SOC-004</td><td>Carlos Vidal</td><td>600 445 566</td><td>carlos.vidal@example.com</td><td>22/05/2025</td><td><span class="badge ok">Activo</span></td><td class="table-actions"><a href="socio-form.html">Editar</a><a href="#">Desactivar</a></td></tr>
+        <tr><td>SOC-005</td><td>Elena Sanz</td><td>600 556 677</td><td>elena.sanz@example.com</td><td>09/09/2025</td><td><span class="badge off">Inactivo</span></td><td class="table-actions"><a href="socio-form.html">Editar</a><a href="#">Reactivar</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination"><span>Mostrando 5 de 128 socios</span><div class="pages"><span class="current">1</span><a href="#">2</a><a href="#">3</a><a href="#">Siguiente</a></div></div>
+</div>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

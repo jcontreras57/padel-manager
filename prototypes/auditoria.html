@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoría · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="active" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Auditoría</h1><p>Registro de operaciones</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="page-head"><div><h2>Auditoría</h2><p>Últimas operaciones registradas</p></div></div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" onsubmit="return false;">
+      <div class="field"><label for="from">Desde</label><input id="from" type="date" value="2026-12-01"></div>
+      <div class="field"><label for="entity">Entidad</label><select id="entity"><option>Todas</option><option>Socio</option><option>Pista</option><option>Reserva</option></select></div>
+      <div class="field"><label for="action">Acción</label><select id="action"><option>Todas</option><option>Crear</option><option>Modificar</option><option>Baja</option><option>Cancelar</option></select></div>
+      <button class="btn btn-secondary" type="button">Filtrar</button>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>02/12 17:42</td><td>Luis Martín</td><td>Crear reserva</td><td>Reserva #R-2026-0142</td><td><span class="badge ok">OK</span></td></tr>
+        <tr><td>02/12 17:20</td><td>Admin</td><td>Modificar pista</td><td>Pista 6</td><td><span class="badge ok">OK</span></td></tr>
+        <tr><td>02/12 16:55</td><td>Admin</td><td>Baja de socio</td><td>Elena Sanz</td><td><span class="badge ok">OK</span></td></tr>
+        <tr><td>02/12 16:40</td><td>Sistema</td><td>Caducar reserva</td><td>Reserva #R-2026-0139</td><td><span class="badge ok">OK</span></td></tr>
+        <tr><td>02/12 15:10</td><td>Personal</td><td>Crear socio</td><td>Javier Ortega</td><td><span class="badge ok">OK</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination"><span>Mostrando 5 de 320 registros</span><div class="pages"><span class="current">1</span><a href="#">2</a><a href="#">3</a><a href="#">Siguiente</a></div></div>
+</div>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

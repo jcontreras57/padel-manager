@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva pista · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="active" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Nueva pista</h1><p>Alta de una pista del club</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="breadcrumb"><a href="pistas.html">Pistas</a><span>/</span>Nueva pista</div>
+<div class="page-head"><div><h2>Nueva pista</h2><p>Los cambios no afectan al historial de reservas</p></div></div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos de la pista</h3></div>
+    <div class="card-body">
+      <form action="pistas.html" method="get">
+        <div class="form-grid">
+          <div class="field full"><label for="name">Nombre *</label><input id="name" required placeholder="Pista 7"></div>
+          <div class="field"><label for="type">Tipo *</label><select id="type"><option>Indoor</option><option>Exterior</option><option>Panorámica</option></select></div>
+          <div class="field"><label for="surface">Superficie</label><input id="surface" placeholder="Césped sintético"></div>
+          <div class="field"><label for="status">Estado</label><select id="status"><option>Activa</option><option>Mantenimiento</option><option>Inactiva</option></select></div>
+          <div class="field"><label for="order">Orden</label><input id="order" type="number" value="7"></div>
+          <div class="field full"><label for="obs">Observaciones</label><textarea id="obs"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar pista</button>
+          <a class="btn btn-secondary" href="pistas.html">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Uso</h3></div>
+    <div class="card-body">
+      <p class="muted">Una pista inactiva no aparece en disponibilidad y no admite reservas nuevas. Las reservas históricas se conservan.</p>
+      <div class="alert alert-info mt">El tipo y la superficie son informativos en el prototipo.</div>
+    </div>
+  </div>
+</div>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

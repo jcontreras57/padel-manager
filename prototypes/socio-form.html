@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevo socio · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="active" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Nuevo socio</h1><p>Alta de un socio del club</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="breadcrumb"><a href="socios.html">Socios</a><span>/</span>Nuevo socio</div>
+<div class="page-head"><div><h2>Nuevo socio</h2><p>Los campos marcados con * son obligatorios</p></div></div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos del socio</h3></div>
+    <div class="card-body">
+      <form action="socios.html" method="get">
+        <div class="form-grid">
+          <div class="field"><label for="first">Nombre *</label><input id="first" required></div>
+          <div class="field"><label for="last">Apellidos *</label><input id="last" required></div>
+          <div class="field"><label for="dni">DNI *</label><input id="dni" required placeholder="00000000A"></div>
+          <div class="field"><label for="birth">Fecha de nacimiento</label><input id="birth" type="date"></div>
+          <div class="field"><label for="email">Correo</label><input id="email" type="email"></div>
+          <div class="field"><label for="phone">Teléfono *</label><input id="phone" required></div>
+          <div class="field full"><label for="address">Dirección</label><input id="address"></div>
+          <div class="field"><label for="city">Ciudad</label><input id="city"></div>
+          <div class="field"><label for="zip">Código postal</label><input id="zip"></div>
+          <div class="field"><label for="number">Número de socio *</label><input id="number" required value="SOC-129"></div>
+          <div class="field"><label for="join">Fecha de alta *</label><input id="join" type="date" required value="2026-12-02"></div>
+          <div class="field"><label for="status">Estado</label><select id="status"><option>Activo</option><option>Inactivo</option></select></div>
+          <div class="field full"><label for="notes">Notas</label><textarea id="notes"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar socio</button>
+          <a class="btn btn-secondary" href="socios.html">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Ayuda</h3></div>
+    <div class="card-body">
+      <p class="muted">El número de socio y el DNI no pueden repetirse. La baja es lógica: conserva el historial de reservas.</p>
+      <div class="alert alert-info mt">Si el socio no tiene acceso al panel, deja el usuario vacío. Se puede crear después.</div>
+    </div>
+  </div>
+</div>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

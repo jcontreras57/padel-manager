@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disponibilidad · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="active" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Disponibilidad</h1><p>Franjas libres por pista y día</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="page-head">
+  <div><h2>Disponibilidad</h2><p>Consulta las franjas libres antes de reservar</p></div>
+  <div class="actions"><a class="btn btn-primary" href="reserva-form.html">Nueva reserva</a></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" onsubmit="return false;">
+      <div class="field"><label for="date">Fecha</label><input id="date" type="date" value="2026-12-02"></div>
+      <div class="field wide"><label for="court">Pista</label>
+        <select id="court"><option>Todas</option><option>Pista 1</option><option>Pista 2</option><option>Pista 3</option><option>Pista 4</option><option>Pista 5</option><option>Pista 6</option></select>
+      </div>
+      <button class="btn btn-secondary" type="button">Actualizar</button>
+    </form>
+  </div>
+  <div class="legend">
+    <span><i class="swatch free"></i> Libre</span>
+    <span><i class="swatch busy"></i> Ocupada</span>
+    <span><i class="swatch pending"></i> Pendiente</span>
+    <span class="muted">Haz clic en una franja libre para reservar.</span>
+  </div>
+  <div class="card-body table-wrap">
+    <table class="slot-grid">
+      <thead><tr><th></th><th>Pista 1</th><th>Pista 2</th><th>Pista 3</th><th>Pista 4</th><th>Pista 5</th><th>Pista 6</th></tr></thead>
+      <tbody><tr><td class="time">08:00</td><td><span class="slot pending">Pendiente</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot pending">Pendiente</span></td></tr><tr><td class="time">09:30</td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot pending">Pendiente</span></td><td><span class="slot busy">Ocupada</span></td></tr><tr><td class="time">11:00</td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot pending">Pendiente</span></td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td></tr><tr><td class="time">12:30</td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot pending">Pendiente</span></td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><a class="slot free" href="reserva-form.html">Libre</a></td></tr><tr><td class="time">16:00</td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot pending">Pendiente</span></td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td></tr><tr><td class="time">17:30</td><td><span class="slot pending">Pendiente</span></td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td><td><span class="slot pending">Pendiente</span></td></tr><tr><td class="time">19:00</td><td><span class="slot busy">Ocupada</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td><td><span class="slot pending">Pendiente</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td></tr><tr><td class="time">20:30</td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td><td><span class="slot pending">Pendiente</span></td><td><a class="slot free" href="reserva-form.html">Libre</a></td><td><span class="slot busy">Ocupada</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+<p class="hint mt-sm">La disponibilidad se calcula con las reservas activas y el horario configurado del club.</p>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

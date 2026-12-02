@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva reserva · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="active" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Nueva reserva</h1><p>Alta de una reserva de pista</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="breadcrumb"><a href="reservas.html">Reservas</a><span>/</span>Nueva reserva</div>
+<div class="page-head"><div><h2>Nueva reserva</h2><p>La reserva queda pendiente hasta su confirmación</p></div></div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos de la reserva</h3></div>
+    <div class="card-body">
+      <form action="reserva-detalle.html" method="get">
+        <div class="form-grid">
+          <div class="field full"><label for="member">Socio</label>
+            <select id="member"><option>Ana Torres · SOC-001</option><option>Luis Martín · SOC-002</option><option>Marta Ruiz · SOC-003</option><option>Carlos Vidal · SOC-004</option></select>
+          </div>
+          <div class="field"><label for="court">Pista</label><select id="court"><option>Pista 1</option><option>Pista 2</option><option>Pista 3</option><option>Pista 4</option><option>Pista 5</option><option>Pista 6</option></select></div>
+          <div class="field"><label for="date">Fecha</label><input id="date" type="date" value="2026-12-02"></div>
+          <div class="field"><label for="start">Inicio</label><input id="start" type="time" value="18:00"></div>
+          <div class="field"><label for="end">Fin</label><input id="end" type="time" value="19:30"></div>
+          <div class="field full"><label for="notes">Observaciones</label><textarea id="notes" placeholder="Opcional"></textarea></div>
+        </div>
+        <div class="alert alert-info mt">La reserva quedará <strong>pendiente</strong> durante 15 minutos. Si no se confirma, la franja se libera automáticamente.</div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Crear reserva</button>
+          <a class="btn btn-secondary" href="disponibilidad.html">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Resumen</h3></div>
+    <div class="card-body">
+      <dl class="detail-list">
+        <dt>Fecha</dt><dd>02/12/2026</dd>
+        <dt>Pista</dt><dd>Pista 1 · Indoor</dd>
+        <dt>Horario</dt><dd>18:00–19:30</dd>
+        <dt>Duración</dt><dd>90 minutos</dd>
+        <dt>Estado inicial</dt><dd><span class="badge pending">Pendiente</span></dd>
+      </dl>
+      <div class="alert alert-warning mt">La reserva se libera si no se confirma antes de las 18:15.</div>
+      <p class="hint mt-sm">El importe y el cobro no forman parte del prototipo.</p>
+    </div>
+  </div>
+</div>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

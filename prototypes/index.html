@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="active" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Panel</h1><p>Resumen de la actividad del club</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="page-head">
+  <div><h2>Resumen de hoy</h2><p>Miércoles, 2 de diciembre de 2026</p></div>
+  <div class="actions"><a class="btn btn-primary" href="reserva-form.html">Nueva reserva</a></div>
+</div>
+
+<div class="alert alert-warning"><strong>3 reservas pendientes</strong> de confirmación. La más próxima caduca a las 18:15. <a href="reservas.html">Revisar</a></div>
+
+<div class="grid grid-4 mt">
+  <div class="card stat"><div class="label">Socios activos</div><div class="value">128</div><div class="hint">6 altas este mes</div></div>
+  <div class="card stat"><div class="label">Pistas activas</div><div class="value">6</div><div class="hint">2 indoor, 3 exterior, 1 panorámica</div></div>
+  <div class="card stat"><div class="label">Reservas hoy</div><div class="value">14</div><div class="hint">3 pendientes de confirmar</div></div>
+  <div class="card stat"><div class="label">Ocupación hoy</div><div class="value">68%</div><div class="hint">18:00–20:00, franja más llena</div></div>
+</div>
+
+<div class="grid grid-2 mt">
+  <div class="card">
+    <div class="card-header"><h3>Reservas de hoy</h3><a href="reservas.html">Ver todas</a></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hora</th><th>Pista</th><th>Socio</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>18:00–19:30</td><td>Pista 1</td><td>Ana Torres</td><td><span class="badge ok">Confirmada</span></td><td><a href="reserva-detalle.html">Ver</a></td></tr>
+          <tr><td>18:00–19:30</td><td>Pista 3</td><td>Luis Martín</td><td><span class="badge pending">Pendiente</span></td><td><a href="reserva-detalle.html">Ver</a></td></tr>
+          <tr><td>19:30–21:00</td><td>Pista 2</td><td>Marta Ruiz</td><td><span class="badge ok">Confirmada</span></td><td><a href="reserva-detalle.html">Ver</a></td></tr>
+          <tr><td>20:00–21:30</td><td>Pista 4</td><td>Carlos Vidal</td><td><span class="badge danger">Cancelada</span></td><td><a href="reserva-detalle.html">Ver</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Ocupación por pista</h3><a href="informes.html">Informe</a></div>
+    <div class="card-body">
+      <div class="bar-row"><span>Pista 1</span><div class="bar"><span style="width:82%"></span></div><span class="pct">82%</span></div>
+      <div class="bar-row"><span>Pista 2</span><div class="bar"><span style="width:74%"></span></div><span class="pct">74%</span></div>
+      <div class="bar-row"><span>Pista 3</span><div class="bar"><span style="width:61%"></span></div><span class="pct">61%</span></div>
+      <div class="bar-row"><span>Pista 4</span><div class="bar"><span style="width:55%"></span></div><span class="pct">55%</span></div>
+      <div class="bar-row"><span>Pista 5</span><div class="bar"><span style="width:49%"></span></div><span class="pct">49%</span></div>
+      <div class="bar-row"><span>Pista 6</span><div class="bar"><span style="width:88%"></span></div><span class="pct">88%</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt">
+  <div class="card-header"><h3>Accesos rápidos</h3></div>
+  <div class="card-body quick-actions">
+    <a class="btn btn-secondary" href="socio-form.html">Nuevo socio</a>
+    <a class="btn btn-secondary" href="pista-form.html">Nueva pista</a>
+    <a class="btn btn-secondary" href="entrenador-form.html">Nuevo entrenador</a>
+    <a class="btn btn-secondary" href="informes.html">Ver ocupación</a>
+  </div>
+</div>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

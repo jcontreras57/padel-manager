@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevo entrenador · PadelClub Manager</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="role-ADMIN">
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+      <div class="nav-group"><p class="nav-title">Operación</p><nav class="nav">
+<a class="" href="index.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Panel</a>
+<a class="" href="disponibilidad.html" data-roles="ADMIN STAFF MEMBER COACH"><span class="dot"></span>Disponibilidad</a>
+<a class="" href="reservas.html" data-roles="ADMIN STAFF MEMBER"><span class="dot"></span>Reservas</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Gestión</p><nav class="nav">
+<a class="" href="socios.html" data-roles="ADMIN STAFF"><span class="dot"></span>Socios</a>
+<a class="" href="pistas.html" data-roles="ADMIN STAFF"><span class="dot"></span>Pistas</a>
+<a class="active" href="entrenadores.html" data-roles="ADMIN STAFF"><span class="dot"></span>Entrenadores</a>
+</nav></div>
+<div class="nav-group"><p class="nav-title">Administración</p><nav class="nav">
+<a class="" href="informes.html" data-roles="ADMIN STAFF"><span class="dot"></span>Informes</a>
+<a class="" href="configuracion.html" data-roles="ADMIN"><span class="dot"></span>Configuración</a>
+<a class="" href="auditoria.html" data-roles="ADMIN"><span class="dot"></span>Auditoría</a>
+</nav></div>
+      <div class="sidebar-user">
+        <span class="avatar small">JC</span>
+        <div><strong>José Contreras</strong><small>Administrador</small></div>
+      </div>
+      <a class="logout" href="login.html">Cerrar sesión</a>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title"><h1>Nuevo entrenador</h1><p>Alta de un entrenador</p></div>
+        <div class="topbar-actions">
+          <label class="role-switch"><span>Ver como</span>
+            <select id="role-select">
+              <option value="ADMIN">Administrador</option>
+              <option value="STAFF">Personal</option>
+              <option value="MEMBER">Socio</option>
+              <option value="COACH">Entrenador</option>
+            </select>
+          </label>
+          <span class="avatar" title="Sesión de prototipo">JC</span>
+        </div>
+      </header>
+      <main class="content">
+        
+<div class="breadcrumb"><a href="entrenadores.html">Entrenadores</a><span>/</span>Nuevo entrenador</div>
+<div class="page-head"><div><h2>Nuevo entrenador</h2><p>Datos personales, profesionales y disponibilidad</p></div></div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos del entrenador</h3></div>
+    <div class="card-body">
+      <form action="entrenadores.html" method="get">
+        <div class="form-grid">
+          <div class="field"><label for="first">Nombre *</label><input id="first" required></div>
+          <div class="field"><label for="last">Apellidos *</label><input id="last" required></div>
+          <div class="field"><label for="dni">DNI *</label><input id="dni" required></div>
+          <div class="field"><label for="phone">Teléfono *</label><input id="phone" required></div>
+          <div class="field"><label for="email">Correo</label><input id="email" type="email"></div>
+          <div class="field"><label for="license">Titulación</label><input id="license" placeholder="Nivel II"></div>
+          <div class="field full"><label for="specialty">Especialidad</label><input id="specialty"></div>
+          <div class="field"><label for="status">Estado</label><select id="status"><option>Activo</option><option>Inactivo</option></select></div>
+        </div>
+        <h3 class="mt">Disponibilidad semanal</h3>
+        <p class="hint">Marca los días y franjas en los que el entrenador puede dar clase.</p>
+        <div class="table-wrap mt-sm">
+          <table>
+            <thead><tr><th>Día</th><th>Mañana</th><th>Tarde</th></tr></thead>
+            <tbody>
+              <tr><td>Lunes</td><td><div class="checkbox-row"><input type="checkbox" checked> 09:00–14:00</div></td><td><div class="checkbox-row"><input type="checkbox"> 17:00–21:00</div></td></tr>
+              <tr><td>Martes</td><td><div class="checkbox-row"><input type="checkbox" checked> 09:00–14:00</div></td><td><div class="checkbox-row"><input type="checkbox"> 17:00–21:00</div></td></tr>
+              <tr><td>Miércoles</td><td><div class="checkbox-row"><input type="checkbox" checked> 09:00–14:00</div></td><td><div class="checkbox-row"><input type="checkbox"> 17:00–21:00</div></td></tr>
+              <tr><td>Jueves</td><td><div class="checkbox-row"><input type="checkbox"> 09:00–14:00</div></td><td><div class="checkbox-row"><input type="checkbox" checked> 17:00–21:00</div></td></tr>
+              <tr><td>Viernes</td><td><div class="checkbox-row"><input type="checkbox"> 09:00–14:00</div></td><td><div class="checkbox-row"><input type="checkbox" checked> 17:00–21:00</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar entrenador</button>
+          <a class="btn btn-secondary" href="entrenadores.html">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Notas</h3></div>
+    <div class="card-body">
+      <p class="muted">La disponibilidad se guarda por franjas. En el prototipo se muestra una rejilla simplificada de mañana y tarde.</p>
+      <div class="alert alert-info mt">Un entrenador inactivo no se asigna a clases nuevas, pero conserva su historial.</div>
+    </div>
+  </div>
+</div>
+
+      </main>
+      <footer class="footer">Prototipo estático · PadelClub Manager · Datos ficticios</footer>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
