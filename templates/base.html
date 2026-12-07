@@ -1,0 +1,86 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PadelClub Manager{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="{% url 'dashboard' %}">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub</strong><small>Manager</small></span>
+      </a>
+
+      <div class="nav-group">
+        <p class="nav-title">Operación</p>
+        <nav class="nav">
+          <a class="{% if request.path == '/' %}active{% endif %}" href="{% url 'dashboard' %}"><span class="dot"></span>Panel</a>
+          {% if user.can_manage %}
+            <a class="{% if '/socios/' in request.path %}active{% endif %}" href="{% url 'member_list' %}"><span class="dot"></span>Socios</a>
+            <a class="{% if '/pistas/' in request.path %}active{% endif %}" href="{% url 'court_list' %}"><span class="dot"></span>Pistas</a>
+          {% endif %}
+        </nav>
+      </div>
+
+      {% if user.is_admin_role %}
+      <div class="nav-group">
+        <p class="nav-title">Administración</p>
+        <nav class="nav">
+          <a class="{% if '/auditoria/' in request.path %}active{% endif %}" href="{% url 'audit_list' %}"><span class="dot"></span>Auditoría</a>
+          <a href="/admin/"><span class="dot"></span>Admin Django</a>
+        </nav>
+      </div>
+      {% endif %}
+
+      <div class="sidebar-user">
+        <span class="avatar small">{{ user.username|slice:":2"|upper }}</span>
+        <div>
+          <strong>{{ user.get_full_name|default:user.username }}</strong>
+          <small>{{ user.role_label }}</small>
+        </div>
+      </div>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="logout" type="submit">Cerrar sesión</button>
+      </form>
+      <div style="padding: 10px 8px 0;"><span class="pill">Prototipo</span></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div class="page-title">
+          <h1>{% block page_title %}Panel{% endblock %}</h1>
+          <p>{% block page_subtitle %}Gestión del club{% endblock %}</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge info">{{ user.role_label }}</span>
+          <span class="avatar">{{ user.username|slice:":2"|upper }}</span>
+        </div>
+      </header>
+
+      <main class="content">
+        {% if messages %}
+          <div class="messages">
+            {% for message in messages %}
+              <div class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="footer">PadelClub Manager · Proyecto académico VIU</footer>
+    </div>
+  </div>
+  <script>
+    document.querySelector('.menu-btn')?.addEventListener('click', function () {
+      document.body.classList.toggle('nav-open');
+    });
+  </script>
+</body>
+</html>

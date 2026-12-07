@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso denegado · PadelClub Manager{% endblock %}
+{% block page_title %}Acceso denegado{% endblock %}
+{% block page_subtitle %}No tienes permiso para esta sección{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header"><h3>No tienes permiso</h3></div>
+  <div class="card-body">
+    <p class="muted">Tu rol no permite acceder a esta pantalla. Si crees que es un error, habla con administración.</p>
+    <a class="btn btn-secondary mt" href="{% url 'dashboard' %}">Volver al panel</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Socios · PadelClub Manager{% endblock %}
+{% block page_title %}Socios{% endblock %}
+{% block page_subtitle %}Alta, consulta y baja de socios{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Socios</h2>
+    <p>{{ active_count }} {% if active_count == 1 %}activo{% else %}activos{% endif %} · {{ inactive_count }} {% if inactive_count == 1 %}inactivo{% else %}inactivos{% endif %}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'member_create' %}">Nuevo socio</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" method="get">
+      <div class="field wide">
+        <label for="{{ search_form.q.id_for_label }}">Buscar</label>
+        {{ search_form.q }}
+      </div>
+      <div class="field">
+        <label for="{{ search_form.status.id_for_label }}">Estado</label>
+        {{ search_form.status }}
+      </div>
+      <button class="btn btn-secondary" type="submit">Buscar</button>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Nombre</th>
+          <th>DNI</th>
+          <th>Teléfono</th>
+          <th>Alta</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for member in members %}
+        <tr>
+          <td>{{ member.member_number }}</td>
+          <td>{{ member.full_name }}</td>
+          <td>{{ member.dni }}</td>
+          <td>{{ member.phone }}</td>
+          <td>{{ member.join_date|date:"d/m/Y" }}</td>
+          <td>
+            {% if member.is_active %}
+              <span class="badge ok">Activo</span>
+            {% else %}
+              <span class="badge off">Inactivo</span>
+            {% endif %}
+          </td>
+          <td class="table-actions">
+            <a href="{% url 'member_update' member.pk %}">Editar</a>
+            {% if member.is_active %}
+              <form method="post" action="{% url 'member_deactivate' member.pk %}" onsubmit="return confirm('¿Dar de baja a este socio?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-danger" type="submit">Baja</button>
+              </form>
+            {% else %}
+              <form method="post" action="{% url 'member_activate' member.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-secondary" type="submit">Reactivar</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="muted">No hay socios con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+  <div class="pagination">
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    <div class="pages">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+      <span class="current">{{ page_obj.number }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

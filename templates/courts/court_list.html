@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Pistas · PadelClub Manager{% endblock %}
+{% block page_title %}Pistas{% endblock %}
+{% block page_subtitle %}Inventario y estado de las pistas{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Pistas</h2>
+    <p>{{ active_count }} {% if active_count == 1 %}activa{% else %}activas{% endif %} · {{ inactive_count }} {% if inactive_count == 1 %}inactiva{% else %}inactivas{% endif %}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'court_create' %}">Nueva pista</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Pista</th><th>Tipo</th><th>Superficie</th><th>Estado</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for court in courts %}
+        <tr>
+          <td><strong>{{ court.name }}</strong></td>
+          <td>{{ court.get_court_type_display }}</td>
+          <td>{{ court.surface|default:"—" }}</td>
+          <td>
+            {% if court.is_active %}
+              <span class="badge ok">Activa</span>
+            {% else %}
+              <span class="badge off">Inactiva</span>
+            {% endif %}
+          </td>
+          <td class="table-actions">
+            <a href="{% url 'court_update' court.pk %}">Editar</a>
+            {% if court.is_active %}
+              <form method="post" action="{% url 'court_deactivate' court.pk %}" onsubmit="return confirm('¿Desactivar esta pista?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-danger" type="submit">Desactivar</button>
+              </form>
+            {% else %}
+              <form method="post" action="{% url 'court_activate' court.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-secondary" type="submit">Reactivar</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="muted">Todavía no hay pistas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

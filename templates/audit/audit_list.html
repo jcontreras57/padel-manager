@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Auditoría · PadelClub Manager{% endblock %}
+{% block page_title %}Auditoría{% endblock %}
+{% block page_subtitle %}Registro de operaciones relevantes{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Auditoría</h2>
+    <p>Altas, modificaciones y bajas registradas por el sistema.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" method="get">
+      <div class="field wide">
+        <label for="q">Buscar</label>
+        <input id="q" name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="Entidad, acción o usuario">
+      </div>
+      <button class="btn btn-secondary" type="submit">Buscar</button>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Resultado</th></tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.created_at|date:"d/m/Y H:i" }}</td>
+          <td>{{ log.actor|default:"Sistema" }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.entity }} #{{ log.object_id }}</td>
+          <td><span class="badge {% if log.result == 'OK' %}ok{% else %}danger{% endif %}">{{ log.result }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="muted">No hay registros de auditoría.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+  <div class="pagination">
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    <div class="pages">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+      <span class="current">{{ page_obj.number }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Editar pista{% else %}Nueva pista{% endif %} · PadelClub Manager{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Editar pista{% else %}Nueva pista{% endif %}{% endblock %}
+{% block page_subtitle %}Datos y estado de la pista{% endblock %}
+
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'court_list' %}">Pistas</a><span>/</span>{% if form.instance.pk %}Editar{% else %}Nueva{% endif %}</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos de la pista</h3></div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-grid">
+          {% for field in form %}
+            <div class="field {% if field.name == 'observations' %}full{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+              {{ field }}
+              {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+              {{ field.errors }}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar pista</button>
+          <a class="btn btn-secondary" href="{% url 'court_list' %}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Uso</h3></div>
+    <div class="card-body">
+      <p class="muted">Una pista inactiva no aparecerá en disponibilidad y no admitirá reservas nuevas. Las reservas históricas se conservan.</p>
+      {% if form.instance.pk %}
+        <dl class="detail-list mt">
+          <dt>Estado</dt><dd>{% if form.instance.is_active %}<span class="badge ok">Activa</span>{% else %}<span class="badge off">Inactiva</span>{% endif %}</dd>
+          <dt>Creada</dt><dd>{{ form.instance.created_at|date:"d/m/Y H:i" }}</dd>
+          <dt>Actualizada</dt><dd>{{ form.instance.updated_at|date:"d/m/Y H:i" }}</dd>
+        </dl>
+      {% else %}
+        <div class="alert alert-info mt">El nombre de la pista debe ser único.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

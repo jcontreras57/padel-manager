@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso · PadelClub Manager</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">PC</span>
+        <span><strong>PadelClub Manager</strong><small>Gestión del club</small></span>
+      </div>
+      <h1>Acceso al panel</h1>
+      <p class="lead">Entra con tu cuenta para gestionar socios y pistas.</p>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="field">
+          <label for="{{ form.username.id_for_label }}">Usuario</label>
+          {{ form.username }}
+          {{ form.username.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ form.password.id_for_label }}">Contraseña</label>
+          {{ form.password }}
+          {{ form.password.errors }}
+        </div>
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+
+      <div class="login-note">Prototipo local. Las cuentas de demostración se crean con <code>python manage.py seed_demo</code>.</div>
+      <div class="login-footer">PadelClub Manager · Proyecto académico VIU</div>
+    </div>
+  </div>
+</body>
+</html>

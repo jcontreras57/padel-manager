@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Panel · PadelClub Manager{% endblock %}
+{% block page_title %}Panel{% endblock %}
+{% block page_subtitle %}Resumen del club{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Resumen</h2>
+    <p>Estado actual de socios y pistas.</p>
+  </div>
+  {% if user.can_manage %}
+    <div class="actions">
+      <a class="btn btn-primary" href="{% url 'member_create' %}">Nuevo socio</a>
+      <a class="btn btn-secondary" href="{% url 'court_create' %}">Nueva pista</a>
+    </div>
+  {% endif %}
+</div>
+
+{% if user.can_manage %}
+<div class="grid grid-4">
+  <div class="card stat">
+    <div class="label">Socios activos</div>
+    <div class="value">{{ active_members }}</div>
+    <div class="hint">{{ inactive_members }} {% if inactive_members == 1 %}inactivo{% else %}inactivos{% endif %}</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Pistas activas</div>
+    <div class="value">{{ active_courts }}</div>
+    <div class="hint">{{ inactive_courts }} {% if inactive_courts == 1 %}inactiva{% else %}inactivas{% endif %}</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Iteración actual</div>
+    <div class="value">3</div>
+    <div class="hint">Autenticación y CRUD</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Reservas</div>
+    <div class="value">—</div>
+    <div class="hint">Iteración 4</div>
+  </div>
+</div>
+
+<div class="grid grid-2 mt">
+  <div class="card">
+    <div class="card-header"><h3>Últimos socios</h3><a href="{% url 'member_list' %}">Ver todos</a></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Número</th><th>Nombre</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          {% for member in recent_members %}
+          <tr>
+            <td>{{ member.member_number }}</td>
+            <td>{{ member.full_name }}</td>
+            <td>{% if member.is_active %}<span class="badge ok">Activo</span>{% else %}<span class="badge off">Inactivo</span>{% endif %}</td>
+            <td><a href="{% url 'member_update' member.pk %}">Editar</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="muted">Todavía no hay socios.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Pistas</h3><a href="{% url 'court_list' %}">Ver todas</a></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pista</th><th>Tipo</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          {% for court in recent_courts %}
+          <tr>
+            <td>{{ court.name }}</td>
+            <td>{{ court.get_court_type_display }}</td>
+            <td>{% if court.is_active %}<span class="badge ok">Activa</span>{% else %}<span class="badge off">Inactiva</span>{% endif %}</td>
+            <td><a href="{% url 'court_update' court.pk %}">Editar</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="muted">Todavía no hay pistas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card mt">
+  <div class="card-header"><h3>Actividad reciente</h3>{% if user.is_admin_role %}<a href="{% url 'audit_list' %}">Ver auditoría</a>{% endif %}</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Resultado</th></tr></thead>
+      <tbody>
+        {% for log in recent_audit %}
+        <tr>
+          <td>{{ log.created_at|date:"d/m/Y H:i" }}</td>
+          <td>{{ log.actor|default:"Sistema" }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.entity }} #{{ log.object_id }}</td>
+          <td><span class="badge {% if log.result == 'OK' %}ok{% else %}danger{% endif %}">{{ log.result }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="muted">Todavía no hay actividad.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="card-header"><h3>Hola, {{ user.get_full_name|default:user.username }}</h3></div>
+  <div class="card-body">
+    <p class="muted">Has entrado como {{ user.role_label|lower }}. Desde aquí podrás consultar tus datos y, cuando esté implementado, tus reservas.</p>
+    {% if member_profile %}
+      <dl class="detail-list mt">
+        <dt>Número de socio</dt><dd>{{ member_profile.member_number }}</dd>
+        <dt>Nombre</dt><dd>{{ member_profile.full_name }}</dd>
+        <dt>Teléfono</dt><dd>{{ member_profile.phone }}</dd>
+        <dt>Estado</dt><dd>{% if member_profile.is_active %}<span class="badge ok">Activo</span>{% else %}<span class="badge off">Inactivo</span>{% endif %}</dd>
+      </dl>
+    {% else %}
+      <div class="alert alert-info mt">Tu usuario no tiene ficha de socio asociada. Se puede crear desde administración.</div>
+    {% endif %}
+    <div class="alert alert-info mt">La disponibilidad y las reservas llegan en la Iteración 4.</div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

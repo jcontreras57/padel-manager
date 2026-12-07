@@ -6,8 +6,8 @@ Aplicación web para gestionar socios, pistas, entrenadores y reservas de un clu
 ## Estado
 
 La arquitectura, el modelo de datos y los prototipos están cerrados (H1–H3).
-Ahora cierro la Iteración 2 y empiezo la Iteración 3.
-Todavía no hay código de la aplicación; la implementación empieza en la Iteración 3.
+La Iteración 3 está implementada: autenticación, roles y CRUD de socios y pistas.
+El siguiente paso es el circuito de reservas de la Iteración 4.
 
 ## Diseño
 
@@ -26,6 +26,36 @@ La arquitectura está en `docs/arquitectura.md` y el modelo en `docs/modelo-dato
 - HTML, CSS y JavaScript
 - Git y GitHub
 - Jira para el seguimiento
+
+## Cómo ejecutar
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver
+```
+
+Abre `http://127.0.0.1:8000/`.
+
+Usuarios de demostración:
+
+- `admin` / `admin1234` — administrador.
+- `staff` / `staff1234` — personal.
+- `socio` / `socio1234` — socio.
+- `coach` / `coach1234` — entrenador.
+
+Las contraseñas son solo para el entorno local del prototipo.
+
+Para ejecutar las pruebas:
+
+```bash
+python manage.py test
+```
+
+La configuración local usa SQLite para que el proyecto arranque sin instalar nada más. PostgreSQL está preparado en `.env.example` y se usará en la Iteración 4 para las restricciones de reservas.
 
 ## Documentación
 
