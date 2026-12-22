@@ -7,7 +7,9 @@ Aplicación web para gestionar socios, pistas, entrenadores y reservas de un clu
 
 La arquitectura, el modelo de datos y los prototipos están cerrados (H1–H3).
 La Iteración 3 está implementada: autenticación, roles y CRUD de socios y pistas.
-El siguiente paso es el circuito de reservas de la Iteración 4.
+La Iteración 4 está implementada: reservas con disponibilidad, prevención de solapamientos,
+concurrencia, CRUD de entrenadores y configuración del club.
+El siguiente paso es la automatización y los informes de la Iteración 5.
 
 ## Diseño
 
@@ -29,10 +31,13 @@ La arquitectura está en `docs/arquitectura.md` y el modelo en `docs/modelo-dato
 
 ## Cómo ejecutar
 
+Necesitas PostgreSQL. Copia `.env.example` a `.env` y ajusta los datos de conexión:
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+copy .env.example .env
 python manage.py migrate
 python manage.py seed_demo
 python manage.py runserver
@@ -55,7 +60,7 @@ Para ejecutar las pruebas:
 python manage.py test
 ```
 
-La configuración local usa SQLite para que el proyecto arranque sin instalar nada más. PostgreSQL está preparado en `.env.example` y se usará en la Iteración 4 para las restricciones de reservas.
+La base de datos es PostgreSQL. Las pruebas de reservas usan una restricción de exclusión de PostgreSQL y se ejecutan contra una base de datos real; SQLite no aplica esa restricción.
 
 ## Documentación
 

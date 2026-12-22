@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Disponibilidad · PadelClub Manager{% endblock %}
+{% block page_title %}Disponibilidad{% endblock %}
+{% block page_subtitle %}Franjas libres por pista y día{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h2>Disponibilidad</h2><p>Consulta las franjas libres antes de reservar.</p></div>
+  {% if user.role != 'COACH' %}<div class="actions"><a class="btn btn-primary" href="{% url 'booking_create' %}">Nueva reserva</a></div>{% endif %}
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" method="get">
+      <div class="field"><label for="date">Fecha</label><input id="date" name="date" type="date" value="{{ day|date:'Y-m-d' }}"></div>
+      <div class="field wide"><label for="court">Pista</label>
+        <select id="court" name="court">
+          <option value="">Todas</option>
+          {% for c in courts %}<option value="{{ c.pk }}" {% if selected_court == c.pk %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <button class="btn btn-secondary" type="submit">Actualizar</button>
+    </form>
+  </div>
+  <div class="legend">
+    <span><i class="swatch free"></i> Libre</span>
+    <span><i class="swatch busy"></i> Ocupada</span>
+    <span><i class="swatch pending"></i> Pendiente</span>
+    <span class="muted">Haz clic en una franja libre para reservar.</span>
+  </div>
+  <div class="card-body table-wrap">
+    {% if availability %}
+    <table class="slot-grid">
+      <thead>
+        <tr>
+          <th></th>
+          {% for slot in availability.0.slots %}<th>{{ slot.start|date:"H:i" }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for court_data in availability %}
+        <tr>
+          <td class="time"><strong>{{ court_data.court.name }}</strong></td>
+          {% for slot in court_data.slots %}
+          <td>
+            {% if slot.status == 'free' %}
+              {% if user.role != 'COACH' %}
+                <a class="slot free" href="{% url 'booking_create' %}?court={{ court_data.court.pk }}&date={{ day|date:'Y-m-d' }}&start_time={{ slot.start|date:'H:i' }}&end_time={{ slot.end|date:'H:i' }}">Libre</a>
+              {% else %}
+                <span class="slot free">Libre</span>
+              {% endif %}
+            {% elif slot.status == 'pending' %}
+              <span class="slot pending">Pendiente</span>
+            {% else %}
+              <span class="slot busy">Ocupada</span>
+            {% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="muted">No hay pistas activas para mostrar.</p>
+    {% endif %}
+  </div>
+</div>
+<p class="hint mt-sm">La disponibilidad se calcula con las reservas activas y el horario configurado del club ({{ config.opening_time|time:"H:i" }}–{{ config.closing_time|time:"H:i" }}, franjas de {{ config.slot_minutes }} min).</p>
+{% endblock %}

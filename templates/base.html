@@ -19,9 +19,14 @@
         <p class="nav-title">Operación</p>
         <nav class="nav">
           <a class="{% if request.path == '/' %}active{% endif %}" href="{% url 'dashboard' %}"><span class="dot"></span>Panel</a>
+          <a class="{% if '/disponibilidad/' in request.path %}active{% endif %}" href="{% url 'availability' %}"><span class="dot"></span>Disponibilidad</a>
+          {% if user.role != 'COACH' %}
+            <a class="{% if '/reservas/' in request.path %}active{% endif %}" href="{% url 'booking_list' %}"><span class="dot"></span>Reservas</a>
+          {% endif %}
           {% if user.can_manage %}
             <a class="{% if '/socios/' in request.path %}active{% endif %}" href="{% url 'member_list' %}"><span class="dot"></span>Socios</a>
             <a class="{% if '/pistas/' in request.path %}active{% endif %}" href="{% url 'court_list' %}"><span class="dot"></span>Pistas</a>
+            <a class="{% if '/entrenadores/' in request.path %}active{% endif %}" href="{% url 'coach_list' %}"><span class="dot"></span>Entrenadores</a>
           {% endif %}
         </nav>
       </div>
@@ -30,6 +35,7 @@
       <div class="nav-group">
         <p class="nav-title">Administración</p>
         <nav class="nav">
+          <a class="{% if '/configuracion/' in request.path %}active{% endif %}" href="{% url 'club_config' %}"><span class="dot"></span>Configuración</a>
           <a class="{% if '/auditoria/' in request.path %}active{% endif %}" href="{% url 'audit_list' %}"><span class="dot"></span>Auditoría</a>
           <a href="/admin/"><span class="dot"></span>Admin Django</a>
         </nav>

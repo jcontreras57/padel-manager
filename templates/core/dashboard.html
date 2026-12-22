@@ -32,13 +32,13 @@
   </div>
   <div class="card stat">
     <div class="label">Iteración actual</div>
-    <div class="value">3</div>
-    <div class="hint">Autenticación y CRUD</div>
+    <div class="value">4</div>
+    <div class="hint">Reservas y agenda</div>
   </div>
   <div class="card stat">
-    <div class="label">Reservas</div>
-    <div class="value">—</div>
-    <div class="hint">Iteración 4</div>
+    <div class="label">Reservas pendientes</div>
+    <div class="value">{{ pending_bookings }}</div>
+    <div class="hint">{{ today_bookings }} hoy</div>
   </div>
 </div>
 
@@ -111,7 +111,7 @@
 <div class="card">
   <div class="card-header"><h3>Hola, {{ user.get_full_name|default:user.username }}</h3></div>
   <div class="card-body">
-    <p class="muted">Has entrado como {{ user.role_label|lower }}. Desde aquí podrás consultar tus datos y, cuando esté implementado, tus reservas.</p>
+    <p class="muted">Has entrado como {{ user.role_label|lower }}. Desde aquí puedes consultar tus datos y tus reservas.</p>
     {% if member_profile %}
       <dl class="detail-list mt">
         <dt>Número de socio</dt><dd>{{ member_profile.member_number }}</dd>
@@ -122,7 +122,31 @@
     {% else %}
       <div class="alert alert-info mt">Tu usuario no tiene ficha de socio asociada. Se puede crear desde administración.</div>
     {% endif %}
-    <div class="alert alert-info mt">La disponibilidad y las reservas llegan en la Iteración 4.</div>
+    {% if user.role == 'MEMBER' %}
+      <div class="mt"><a class="btn btn-primary" href="{% url 'availability' %}">Consultar disponibilidad</a></div>
+      <div class="card mt">
+        <div class="card-header"><h3>Mis reservas</h3><a href="{% url 'booking_list' %}">Ver todas</a></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>Pista</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+              {% for booking in my_bookings %}
+              <tr>
+                <td>{{ booking.start_at|date:"d/m/Y H:i" }}</td>
+                <td>{{ booking.court }}</td>
+                <td><span class="badge {% if booking.status == 'CONFIRMED' %}ok{% elif booking.status == 'PENDING' %}pending{% elif booking.status == 'CANCELLED' %}danger{% else %}off{% endif %}">{{ booking.get_status_display }}</span></td>
+                <td><a href="{% url 'booking_detail' booking.pk %}">Ver</a></td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="4" class="muted">Todavía no tienes reservas.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-info mt">La disponibilidad está disponible; las reservas son para socios y personal.</div>
+    {% endif %}
   </div>
 </div>
 {% endif %}

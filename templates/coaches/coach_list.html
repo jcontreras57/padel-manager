@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Entrenadores · PadelClub Manager{% endblock %}
+{% block page_title %}Entrenadores{% endblock %}
+{% block page_subtitle %}Datos profesionales y disponibilidad{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Entrenadores</h2>
+    <p>{{ active_count }} activos · {{ inactive_count }} inactivos</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'coach_create' %}">Nuevo entrenador</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Entrenador</th><th>Titulación</th><th>Especialidad</th><th>Disponibilidad</th><th>Estado</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for coach in coaches %}
+        <tr>
+          <td><strong>{{ coach.full_name }}</strong><br><span class="small muted">{{ coach.phone }}</span></td>
+          <td>{{ coach.license_number|default:"—" }}</td>
+          <td>{{ coach.specialty|default:"—" }}</td>
+          <td>{{ coach.availability_summary }}</td>
+          <td>{% if coach.is_active %}<span class="badge ok">Activo</span>{% else %}<span class="badge off">Inactivo</span>{% endif %}</td>
+          <td class="table-actions">
+            <a href="{% url 'coach_update' coach.pk %}">Editar</a>
+            {% if coach.is_active %}
+              <form method="post" action="{% url 'coach_deactivate' coach.pk %}" onsubmit="return confirm('¿Desactivar este entrenador?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-danger" type="submit">Desactivar</button>
+              </form>
+            {% else %}
+              <form method="post" action="{% url 'coach_activate' coach.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-secondary" type="submit">Reactivar</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="muted">Todavía no hay entrenadores.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
