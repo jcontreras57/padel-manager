@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Configuración · PadelClub Manager{% endblock %}
+{% block page_title %}Configuración{% endblock %}
+{% block page_subtitle %}Datos del club y parámetros de reserva{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h2>Configuración del club</h2><p>Datos generales, horario y reglas de reserva.</p></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos y parámetros</h3></div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-grid">
+          {% for field in form %}
+            <div class="field {% if field.name in 'address,legal_name' %}full{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+              {{ field }}
+              {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+              {{ field.errors }}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Parámetros actuales</h3></div>
+    <div class="card-body">
+      <dl class="detail-list">
+        <dt>Zona horaria</dt><dd>{{ object.timezone }}</dd>
+        <dt>Apertura</dt><dd>{{ object.opening_time|time:"H:i" }}</dd>
+        <dt>Cierre</dt><dd>{{ object.closing_time|time:"H:i" }}</dd>
+        <dt>Franja</dt><dd>{{ object.slot_minutes }} minutos</dd>
+        <dt>Confirmación</dt><dd>{{ object.confirmation_minutes }} minutos</dd>
+        <dt>Antelación</dt><dd>{{ object.max_advance_days }} días</dd>
+      </dl>
+      <div class="alert alert-info mt">La configuración es única. Los cambios afectan a la disponibilidad y a las nuevas reservas.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

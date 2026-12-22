@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{% if booking %}Editar reserva{% else %}Nueva reserva{% endif %} · PadelClub Manager{% endblock %}
+{% block page_title %}{% if booking %}Editar reserva{% else %}Nueva reserva{% endif %}{% endblock %}
+{% block page_subtitle %}La reserva queda pendiente hasta su confirmación{% endblock %}
+
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'booking_list' %}">Reservas</a><span>/</span>{% if booking %}Editar{% else %}Nueva{% endif %}</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos de la reserva</h3></div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-grid">
+          {% for field in form %}
+            <div class="field {% if field.name == 'notes' %}full{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+              {{ field }}
+              {% if field.errors %}{{ field.errors }}{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="alert alert-info mt">La reserva quedará <strong>pendiente</strong> durante {{ config.confirmation_minutes }} minutos. Si no se confirma, la franja se liberará.</div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">{% if booking %}Guardar cambios{% else %}Crear reserva{% endif %}</button>
+          <a class="btn btn-secondary" href="{% if booking %}{% url 'booking_detail' booking.pk %}{% else %}{% url 'availability' %}{% endif %}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Reglas</h3></div>
+    <div class="card-body">
+      <dl class="detail-list">
+        <dt>Horario</dt><dd>{{ config.opening_time|time:"H:i" }}–{{ config.closing_time|time:"H:i" }}</dd>
+        <dt>Franja</dt><dd>{{ config.slot_minutes }} minutos</dd>
+        <dt>Confirmación</dt><dd>{{ config.confirmation_minutes }} minutos</dd>
+        <dt>Antelación</dt><dd>{{ config.max_advance_days }} días</dd>
+      </dl>
+      {% if user.role == 'MEMBER' %}
+        <div class="alert alert-info mt">Solo puedes reservar para tu propia ficha de socio.</div>
+      {% endif %}
+      <p class="hint mt-sm">No se permiten dos reservas activas en la misma pista y franja.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

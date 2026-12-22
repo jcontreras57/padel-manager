@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Reservas · PadelClub Manager{% endblock %}
+{% block page_title %}Reservas{% endblock %}
+{% block page_subtitle %}Consulta y gestiona las reservas{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h2>Reservas</h2><p>{% if user.role == 'MEMBER' %}Tus reservas{% else %}Reservas del club{% endif %}</p></div>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'booking_create' %}">Nueva reserva</a></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" method="get">
+      <div class="field"><label for="{{ filter_form.date_from.id_for_label }}">Desde</label>{{ filter_form.date_from }}</div>
+      <div class="field"><label for="{{ filter_form.date_to.id_for_label }}">Hasta</label>{{ filter_form.date_to }}</div>
+      <div class="field"><label for="{{ filter_form.court.id_for_label }}">Pista</label>{{ filter_form.court }}</div>
+      <div class="field"><label for="{{ filter_form.status.id_for_label }}">Estado</label>{{ filter_form.status }}</div>
+      <button class="btn btn-secondary" type="submit">Filtrar</button>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Fecha</th><th>Horario</th><th>Pista</th><th>Socio</th><th>Estado</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.start_at|date:"d/m/Y" }}</td>
+          <td>{{ booking.start_at|date:"H:i" }}–{{ booking.end_at|date:"H:i" }}</td>
+          <td>{{ booking.court.name }}</td>
+          <td>{{ booking.member.full_name }}</td>
+          <td><span class="badge {% if booking.status == 'CONFIRMED' %}ok{% elif booking.status == 'PENDING' %}pending{% elif booking.status == 'CANCELLED' %}danger{% else %}off{% endif %}">{{ booking.get_status_display }}</span></td>
+          <td class="table-actions">
+            <a href="{% url 'booking_detail' booking.pk %}">Ver</a>
+            {% if booking.is_active %}<a href="{% url 'booking_update' booking.pk %}">Editar</a>{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="muted">No hay reservas con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if is_paginated %}
+  <div class="pagination">
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    <div class="pages">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+      <span class="current">{{ page_obj.number }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

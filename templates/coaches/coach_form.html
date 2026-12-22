@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Editar entrenador{% else %}Nuevo entrenador{% endif %} · PadelClub Manager{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Editar entrenador{% else %}Nuevo entrenador{% endif %}{% endblock %}
+{% block page_subtitle %}Datos personales, profesionales y disponibilidad{% endblock %}
+
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'coach_list' %}">Entrenadores</a><span>/</span>{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %}</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>Datos del entrenador</h3></div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-grid">
+          {% for field in form %}
+            <div class="field {% if field.name == 'notes' %}full{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+              {{ field }}
+              {% if field.errors %}{{ field.errors }}{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+
+        <h3 class="mt">Disponibilidad semanal</h3>
+        <p class="hint">Añade las franjas en las que el entrenador puede dar clase.</p>
+        {{ availability_formset.management_form }}
+        {{ availability_formset.non_form_errors }}
+        <div class="table-wrap mt-sm">
+          <table>
+            <thead><tr><th>Día</th><th>Inicio</th><th>Fin</th><th>Eliminar</th></tr></thead>
+            <tbody>
+              {% for subform in availability_formset %}
+              <tr>
+                <td>{{ subform.weekday }}{{ subform.weekday.errors }}</td>
+                <td>{{ subform.start_time }}{{ subform.start_time.errors }}</td>
+                <td>{{ subform.end_time }}{{ subform.end_time.errors }}</td>
+                <td>{{ subform.DELETE }}{{ subform.id }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar entrenador</button>
+          <a class="btn btn-secondary" href="{% url 'coach_list' %}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Ayuda</h3></div>
+    <div class="card-body">
+      <p class="muted">El DNI no puede repetirse. Las filas vacías de disponibilidad se ignoran.</p>
+      {% if form.instance.pk %}
+        <dl class="detail-list mt">
+          <dt>Estado</dt><dd>{% if form.instance.is_active %}<span class="badge ok">Activo</span>{% else %}<span class="badge off">Inactivo</span>{% endif %}</dd>
+          <dt>Creado</dt><dd>{{ form.instance.created_at|date:"d/m/Y H:i" }}</dd>
+        </dl>
+      {% else %}
+        <div class="alert alert-info mt">Un entrenador inactivo conserva su historial y no se asigna a clases nuevas.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

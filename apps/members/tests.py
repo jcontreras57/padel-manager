@@ -52,7 +52,8 @@ class MemberCrudTests(TestCase):
         )
         self.assertEqual(response.status_code, 302)
         self.assertTrue(Member.all_objects.filter(member_number="SOC-002").exists())
-        self.assertTrue(AuditLog.objects.filter(action="CREATE", entity="Member", object_id="2").exists())
+        created = Member.all_objects.get(member_number="SOC-002")
+        self.assertTrue(AuditLog.objects.filter(action="CREATE", entity="Member", object_id=str(created.pk)).exists())
 
     def test_duplicate_member_is_rejected(self):
         self.client.force_login(self.admin)

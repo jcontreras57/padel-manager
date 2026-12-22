@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Reserva #{{ booking.pk }} · PadelClub Manager{% endblock %}
+{% block page_title %}Reserva #{{ booking.pk }}{% endblock %}
+{% block page_subtitle %}{{ booking.court.name }} · {{ booking.start_at|date:"d/m/Y H:i" }}–{{ booking.end_at|date:"H:i" }}{% endblock %}
+
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'booking_list' %}">Reservas</a><span>/</span>Detalle</div>
+
+<div class="page-head">
+  <div>
+    <h2>Reserva #{{ booking.pk }}</h2>
+    <p>{{ booking.court.name }} · {{ booking.start_at|date:"d/m/Y H:i" }}–{{ booking.end_at|date:"H:i" }}</p>
+  </div>
+  <div class="actions">
+    {% if booking.is_active %}<a class="btn btn-secondary" href="{% url 'booking_update' booking.pk %}">Editar</a>{% endif %}
+    {% if can_confirm %}
+      <form method="post" action="{% url 'booking_confirm' booking.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">Confirmar</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header">
+      <h3>Datos</h3>
+      <span class="badge {% if booking.status == 'CONFIRMED' %}ok{% elif booking.status == 'PENDING' %}pending{% elif booking.status == 'CANCELLED' %}danger{% else %}off{% endif %}">{{ booking.get_status_display }}</span>
+    </div>
+    <div class="card-body">
+      <dl class="detail-list">
+        <dt>Socio</dt><dd>{{ booking.member.full_name }} · {{ booking.member.member_number }}</dd>
+        <dt>Pista</dt><dd>{{ booking.court.name }} · {{ booking.court.get_court_type_display }}</dd>
+        <dt>Fecha</dt><dd>{{ booking.start_at|date:"d/m/Y" }}</dd>
+        <dt>Horario</dt><dd>{{ booking.start_at|date:"H:i" }}–{{ booking.end_at|date:"H:i" }}</dd>
+        <dt>Creada</dt><dd>{{ booking.created_at|date:"d/m/Y H:i" }}{% if booking.created_by %} por {{ booking.created_by }}{% endif %}</dd>
+        {% if booking.status == 'PENDING' and booking.expires_at %}<dt>Caduca</dt><dd>{{ booking.expires_at|date:"d/m/Y H:i" }}</dd>{% endif %}
+        {% if booking.confirmed_at %}<dt>Confirmada</dt><dd>{{ booking.confirmed_at|date:"d/m/Y H:i" }}</dd>{% endif %}
+        {% if booking.cancelled_at %}<dt>Cancelada</dt><dd>{{ booking.cancelled_at|date:"d/m/Y H:i" }}</dd>{% endif %}
+        {% if booking.cancel_reason %}<dt>Motivo</dt><dd>{{ booking.cancel_reason }}</dd>{% endif %}
+        <dt>Observaciones</dt><dd>{{ booking.notes|default:"—" }}</dd>
+      </dl>
+
+      {% if can_cancel %}
+      <form method="post" action="{% url 'booking_cancel' booking.pk %}" class="mt" onsubmit="return confirm('¿Cancelar esta reserva?');">
+        {% csrf_token %}
+        <div class="field"><label for="cancel_reason">Motivo de cancelación</label><input id="cancel_reason" name="cancel_reason" type="text" maxlength="200" placeholder="Opcional"></div>
+        <button class="btn btn-danger mt-sm" type="submit">Cancelar reserva</button>
+      </form>
+      {% endif %}
+      {% if booking.status == 'PENDING' %}
+        <div class="alert alert-warning mt">Si no se confirma antes de la fecha de caducidad, la reserva se liberará.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Actividad</h3></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Resultado</th></tr></thead>
+          <tbody>
+            {% for log in audit_logs %}
+            <tr>
+              <td>{{ log.created_at|date:"d/m/Y H:i" }}</td>
+              <td>{{ log.actor|default:"Sistema" }}</td>
+              <td>{{ log.action }}</td>
+              <td><span class="badge {% if log.result == 'OK' %}ok{% else %}danger{% endif %}">{{ log.result }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="muted">Sin actividad registrada.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
