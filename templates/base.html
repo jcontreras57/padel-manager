@@ -27,6 +27,7 @@
             <a class="{% if '/socios/' in request.path %}active{% endif %}" href="{% url 'member_list' %}"><span class="dot"></span>Socios</a>
             <a class="{% if '/pistas/' in request.path %}active{% endif %}" href="{% url 'court_list' %}"><span class="dot"></span>Pistas</a>
             <a class="{% if '/entrenadores/' in request.path %}active{% endif %}" href="{% url 'coach_list' %}"><span class="dot"></span>Entrenadores</a>
+            <a class="{% if '/informes/' in request.path %}active{% endif %}" href="{% url 'report_reservations' %}"><span class="dot"></span>Informes</a>
           {% endif %}
         </nav>
       </div>

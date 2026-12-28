@@ -25,6 +25,8 @@ INSTALLED_APPS = [
     "apps.courts",
     "apps.coaches",
     "apps.bookings",
+    "apps.automation",
+    "apps.reports",
     "apps.audit",
 ]
 

@@ -10,4 +10,5 @@ urlpatterns = [
     path("entrenadores/", include("apps.coaches.urls")),
     path("", include("apps.bookings.urls")),
     path("auditoria/", include("apps.audit.urls")),
+    path("informes/", include("apps.reports.urls")),
 ]

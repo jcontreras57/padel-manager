@@ -9,7 +9,9 @@ La arquitectura, el modelo de datos y los prototipos están cerrados (H1–H3).
 La Iteración 3 está implementada: autenticación, roles y CRUD de socios y pistas.
 La Iteración 4 está implementada: reservas con disponibilidad, prevención de solapamientos,
 concurrencia, CRUD de entrenadores y configuración del club.
-El siguiente paso es la automatización y los informes de la Iteración 5.
+La Iteración 5 está implementada: caducidad automática e idempotente de reservas pendientes,
+registro de ejecuciones del proceso, informes de reservas y ocupación, e indicador estadístico
+de ocupación.
 
 ## Diseño
 
@@ -53,6 +55,20 @@ Usuarios de demostración:
 - `coach` / `coach1234` — entrenador.
 
 Las contraseñas son solo para el entorno local del prototipo.
+
+Para caducar las reservas pendientes cuyo plazo ha vencido:
+
+```bash
+python manage.py expire_pending_bookings
+```
+
+El comando registra cada ejecución en `ProcessRun`, marca las reservas como `EXPIRED`
+y anota la acción `EXPIRE` en la auditoría. Se puede ejecutar repetidamente: las reservas
+ya caducadas no se vuelven a procesar.
+
+Los informes están disponibles para administración y personal en `/informes/reservas/`
+y `/informes/ocupacion/`. La ocupación cuenta solo reservas confirmadas y se calcula como
+minutos reservados / minutos disponibles × 100.
 
 Para ejecutar las pruebas:
 
