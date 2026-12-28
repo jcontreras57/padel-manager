@@ -39,6 +39,7 @@
         {% if booking.status == 'PENDING' and booking.expires_at %}<dt>Caduca</dt><dd>{{ booking.expires_at|date:"d/m/Y H:i" }}</dd>{% endif %}
         {% if booking.confirmed_at %}<dt>Confirmada</dt><dd>{{ booking.confirmed_at|date:"d/m/Y H:i" }}</dd>{% endif %}
         {% if booking.cancelled_at %}<dt>Cancelada</dt><dd>{{ booking.cancelled_at|date:"d/m/Y H:i" }}</dd>{% endif %}
+        {% if booking.expired_at %}<dt>Caducada</dt><dd>{{ booking.expired_at|date:"d/m/Y H:i" }}</dd>{% endif %}
         {% if booking.cancel_reason %}<dt>Motivo</dt><dd>{{ booking.cancel_reason }}</dd>{% endif %}
         <dt>Observaciones</dt><dd>{{ booking.notes|default:"—" }}</dd>
       </dl>

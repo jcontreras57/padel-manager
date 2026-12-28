@@ -45,6 +45,7 @@ class Booking(models.Model):
     expires_at = models.DateTimeField("caduca", null=True, blank=True)
     confirmed_at = models.DateTimeField("confirmada", null=True, blank=True)
     cancelled_at = models.DateTimeField("cancelada", null=True, blank=True)
+    expired_at = models.DateTimeField("caducada", null=True, blank=True)
     cancel_reason = models.CharField("motivo de cancelación", max_length=200, blank=True)
     notes = models.TextField("observaciones", blank=True)
 

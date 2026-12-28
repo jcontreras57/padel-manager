@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Informe de reservas · PadelClub Manager{% endblock %}
+{% block page_title %}Informes{% endblock %}
+{% block page_subtitle %}Reservas por periodo, pista y estado{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Informe de reservas</h2>
+    <p>Del {{ date_from|date:"d/m/Y" }} al {{ date_to|date:"d/m/Y" }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{% url 'report_occupancy' %}">Informe de ocupación</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" method="get">
+      <div class="field"><label for="{{ form.date_from.id_for_label }}">Desde</label>{{ form.date_from }}</div>
+      <div class="field"><label for="{{ form.date_to.id_for_label }}">Hasta</label>{{ form.date_to }}</div>
+      <div class="field"><label for="{{ form.court.id_for_label }}">Pista</label>{{ form.court }}</div>
+      <div class="field"><label for="{{ form.status.id_for_label }}">Estado</label>{{ form.status }}</div>
+      <button class="btn btn-secondary" type="submit">Filtrar</button>
+    </form>
+  </div>
+  {% if form.errors %}
+  <div class="card-body">
+    <div class="alert alert-danger">{{ form.errors.date_to|default:form.errors }}</div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="grid grid-2 mt">
+  <div class="card stat">
+    <div class="label">Reservas en el periodo</div>
+    <div class="value">{{ total_count }}</div>
+    <div class="hint">Según los filtros aplicados</div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>Resumen por estado</h3></div>
+    <div class="card-body">
+      {% for item in summary %}
+        <div class="bar-row">
+          <span>{{ item.label }}</span>
+          <span class="badge {% if item.status == 'CONFIRMED' %}ok{% elif item.status == 'PENDING' %}pending{% elif item.status == 'CANCELLED' %}danger{% else %}off{% endif %}">{{ item.total }}</span>
+        </div>
+      {% empty %}
+        <p class="muted">Sin reservas en el periodo.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="card mt">
+  <div class="card-header"><h3>Detalle de reservas</h3></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Fecha</th><th>Horario</th><th>Pista</th><th>Socio</th><th>Estado</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.start_at|date:"d/m/Y" }}</td>
+          <td>{{ booking.start_at|date:"H:i" }}–{{ booking.end_at|date:"H:i" }}</td>
+          <td>{{ booking.court.name }}</td>
+          <td>{{ booking.member.full_name }}</td>
+          <td><span class="badge {% if booking.status == 'CONFIRMED' %}ok{% elif booking.status == 'PENDING' %}pending{% elif booking.status == 'CANCELLED' %}danger{% else %}off{% endif %}">{{ booking.get_status_display }}</span></td>
+          <td class="table-actions"><a href="{% url 'booking_detail' booking.pk %}">Ver</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="muted">No hay reservas con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

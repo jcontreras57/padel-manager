@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Informe de ocupación · PadelClub Manager{% endblock %}
+{% block page_title %}Informes{% endblock %}
+{% block page_subtitle %}Ocupación de pistas por periodo{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Informe de ocupación</h2>
+    <p>Del {{ date_from|date:"d/m/Y" }} al {{ date_to|date:"d/m/Y" }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{% url 'report_reservations' %}">Informe de reservas</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form class="toolbar" method="get">
+      <div class="field"><label for="{{ form.date_from.id_for_label }}">Desde</label>{{ form.date_from }}</div>
+      <div class="field"><label for="{{ form.date_to.id_for_label }}">Hasta</label>{{ form.date_to }}</div>
+      <div class="field"><label for="{{ form.court.id_for_label }}">Pista</label>{{ form.court }}</div>
+      <button class="btn btn-secondary" type="submit">Filtrar</button>
+    </form>
+  </div>
+  {% if form.errors %}
+  <div class="card-body">
+    <div class="alert alert-danger">{{ form.errors.date_to|default:form.errors }}</div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="grid grid-3 mt">
+  <div class="card stat">
+    <div class="label">Indicador de ocupación</div>
+    <div class="value">{{ report.total_occupancy }} %</div>
+    <div class="hint">Minutos reservados / minutos disponibles</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Minutos ocupados</div>
+    <div class="value">{{ report.total_occupied }}</div>
+    <div class="hint">Solo reservas confirmadas</div>
+  </div>
+  <div class="card stat">
+    <div class="label">Minutos disponibles</div>
+    <div class="value">{{ report.total_available }}</div>
+    <div class="hint">{{ report.days }} días × {{ report.daily_minutes }} min/día y pista</div>
+  </div>
+</div>
+
+<div class="card mt">
+  <div class="card-header">
+    <h3>Ocupación por pista</h3>
+    <span class="hint">Horario del club: {{ report.config.opening_time|time:"H:i" }}–{{ report.config.closing_time|time:"H:i" }}</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Pista</th><th>Reservas confirmadas</th><th>Minutos ocupados</th><th>Minutos disponibles</th><th>Ocupación</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.rows %}
+        <tr>
+          <td>{{ row.court.name }}</td>
+          <td>{{ row.bookings }}</td>
+          <td>{{ row.occupied_minutes }}</td>
+          <td>{{ row.available_minutes }}</td>
+          <td>
+            <div class="bar-row">
+              <div class="bar"><span style="width: {{ row.occupancy }}%;"></span></div>
+              <strong>{{ row.occupancy }} %</strong>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="muted">No hay pistas que mostrar.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

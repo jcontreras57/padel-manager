@@ -230,6 +230,7 @@ Esta tabla evita guardar una lista de horarios en un campo de texto. Cada franja
 | `expires_at` | timestamp con zona | Sí | — | Obligatorio en `PENDING` |
 | `confirmed_at` | timestamp con zona | Sí | — | — |
 | `cancelled_at` | timestamp con zona | Sí | — | — |
+| `expired_at` | timestamp con zona | Sí | — | Momento en que caducó la reserva |
 | `cancel_reason` | varchar(200) | Sí | — | — |
 | `notes` | text | Sí | — | — |
 
@@ -277,7 +278,6 @@ No hay FK a las entidades de negocio: la auditoría debe sobrevivir a cambios y 
 | `status` | varchar(10) | No | — | `RUNNING`, `OK`, `ERROR` |
 | `processed_count` | entero | No | — | Reservas procesadas |
 | `error_message` | text | Sí | — | — |
-| `created_at` | timestamp | No | — | — |
 
 Es opcional para el prototipo, pero deja traza de cada ejecución sin mezclarla con la auditoría funcional.
 
